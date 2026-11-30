@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>F1 Informática | Soluciones Digitales & MyBusiness POS</title>
+    <title>F1 Informática | Especialistas en MyBusiness POS, Hardware & Soluciones Web</title>
+    <meta name="description" content="Especialistas en MyBusiness POS, programación VBScript, reparación de bases de datos, hardware punto de venta y páginas web con catálogo sincronizado.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
         tailwind.config = {
@@ -13,22 +16,40 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
                     },
                     colors: {
-                        teal: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#134e4a',
+                        /* PANTONE 17-4041 TCX - Marina (Principal) */
+                        marina: {
+                            50: '#f2f7fd',
+                            100: '#e3effa',
+                            200: '#c1ddf4',
+                            300: '#8bc1ec',
+                            400: '#68a1d8',
+                            500: '#4F84C4', /* PANTONE 17-4041 TCX Marina Oficial */
+                            600: '#3b6ba8',
+                            700: '#305688',
+                            800: '#2b4971',
+                            900: '#273e5e',
                         },
-                        slate: {
-                            50: '#f8fafc',
-                            100: '#f1f5f9',
-                            800: '#1e293b',
-                            900: '#0f172a',
+                        /* PANTONE 16-5825 TCX - Gumdrop Green (Secundario) */
+                        gumdrop: {
+                            50: '#effaf6',
+                            100: '#d8f3e9',
+                            200: '#b4e6d5',
+                            300: '#83d2ba',
+                            400: '#4fb89b',
+                            500: '#2EA785', /* PANTONE 16-5825 TCX Gumdrop Green Oficial */
+                            600: '#21876b',
+                            700: '#1d6c57',
+                            800: '#1b5646',
+                            900: '#17473b',
+                        },
+                        /* Fondos y Neutros Corporativos */
+                        navy: {
+                            800: '#132038',
+                            900: '#0B1528',
+                            950: '#070D19',
                         }
                     }
                 }
@@ -37,93 +58,263 @@
     </script>
     <style>
         .glass-effect {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 85% 20%, rgba(79, 132, 196, 0.25) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 80%, rgba(46, 167, 133, 0.20) 0%, transparent 45%),
+                        #0B1528;
+        }
+        .brand-gradient-text {
+            background: linear-gradient(135deg, #68a1d8 0%, #4F84C4 45%, #2EA785 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-gradient-bg {
+            background: linear-gradient(135deg, #4F84C4 0%, #2EA785 100%);
         }
     </style>
 </head>
-<body class="font-sans text-gray-700 bg-slate-50 antialiased selection:bg-teal-500 selection:text-white">
+<body class="font-sans text-slate-700 bg-slate-50 antialiased selection:bg-marina-500 selection:text-white">
 
     <!-- Navbar -->
-    <nav class="fixed w-full z-50 glass-effect border-b border-gray-200 transition-all duration-300" id="navbar">
+    <nav class="fixed w-full z-50 glass-effect border-b border-slate-200/80 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center transition-all duration-300" id="navbar-container">
                 <!-- Logo -->
-                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
-                    <div class="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-md">
+                <a href="#inicio" class="flex-shrink-0 flex items-center gap-3 cursor-pointer group">
+                    <div class="w-11 h-11 rounded-xl brand-gradient-bg flex items-center justify-center text-white font-heading font-bold text-xl shadow-md shadow-marina-500/20 group-hover:scale-105 transition">
                         F1
                     </div>
                     <div class="flex flex-col">
-                        <span class="font-bold text-xl text-slate-900 tracking-tight leading-none">F1 Informática</span>
-                        <span class="text-xs text-teal-600 font-medium mt-1">Soluciones Digitales</span>
+                        <span class="font-heading font-bold text-xl text-navy-900 tracking-tight leading-none">F1 Informática</span>
+                        <span class="text-xs text-gumdrop-600 font-semibold mt-1 tracking-wide">SOLUCIONES POS & DIGITALES</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Desktop Menu -->
-                <div class="hidden lg:flex space-x-6 items-center">
-                    <a href="#inicio" class="text-gray-600 hover:text-teal-600 font-medium transition text-sm">Inicio</a>
-                    <a href="#mybusiness" class="text-gray-600 hover:text-teal-600 font-medium transition text-sm">MyBusiness POS</a>
-                    <a href="#hardware" class="text-gray-600 hover:text-teal-600 font-medium transition text-sm">Hardware POS</a>
-                    <a href="#web" class="text-gray-600 hover:text-teal-600 font-medium transition text-sm">Servicios Web</a>
-                    <a href="#proceso" class="text-gray-600 hover:text-teal-600 font-medium transition text-sm">Proceso</a>
+                <div class="hidden lg:flex space-x-7 items-center">
+                    <a href="#inicio" class="text-slate-600 hover:text-marina-500 font-medium transition text-sm">Inicio</a>
+                    <a href="#diagnostico" class="text-slate-600 hover:text-marina-500 font-medium transition text-sm">¿Qué necesitas?</a>
+                    <a href="#mybusiness" class="text-slate-600 hover:text-marina-500 font-medium transition text-sm">MyBusiness POS</a>
+                    <a href="#hardware" class="text-slate-600 hover:text-marina-500 font-medium transition text-sm">Hardware POS</a>
+                    <a href="#web" class="text-slate-600 hover:text-marina-500 font-medium transition text-sm">Web & Tienda POS</a>
+                    <a href="#faq" class="text-slate-600 hover:text-marina-500 font-medium transition text-sm">Preguntas</a>
                 </div>
 
                 <!-- CTA Button -->
-                <div class="hidden lg:flex">
-                    <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20requiero%20informaci%C3%B3n%20general%20sobre%20sus%20servicios." target="_blank" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2.5 rounded-lg font-medium transition shadow-md hover:shadow-lg flex items-center gap-2 text-sm">
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20requiero%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" class="bg-gumdrop-500 hover:bg-gumdrop-600 text-white px-5 py-2.5 rounded-xl font-semibold transition shadow-md shadow-gumdrop-500/20 hover:shadow-lg flex items-center gap-2 text-sm">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span>WhatsApp Directo</span>
+                        <span>Atención Inmediata</span>
                     </a>
                 </div>
 
                 <!-- Mobile menu button -->
                 <div class="lg:hidden flex items-center">
-                    <button class="text-gray-600 hover:text-teal-600 focus:outline-none">
+                    <button id="mobile-menu-btn" class="text-slate-700 hover:text-marina-500 focus:outline-none p-2">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
                 </div>
             </div>
         </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-3 shadow-xl">
+            <a href="#inicio" class="block py-2 text-slate-700 font-medium hover:text-marina-500">Inicio</a>
+            <a href="#diagnostico" class="block py-2 text-slate-700 font-medium hover:text-marina-500">Guía de Decisión</a>
+            <a href="#mybusiness" class="block py-2 text-slate-700 font-medium hover:text-marina-500">MyBusiness POS</a>
+            <a href="#hardware" class="block py-2 text-slate-700 font-medium hover:text-marina-500">Hardware POS</a>
+            <a href="#web" class="block py-2 text-slate-700 font-medium hover:text-marina-500">Servicios Web & Sincronización</a>
+            <a href="#faq" class="block py-2 text-slate-700 font-medium hover:text-marina-500">Preguntas Frecuentes</a>
+            <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20requiero%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" class="w-full bg-gumdrop-500 text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2 shadow-md">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Contactar por WhatsApp
+            </a>
+        </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="inicio" class="pt-32 pb-20 lg:pt-40 lg:pb-28 bg-slate-900 text-white relative overflow-hidden">
+    <section id="inicio" class="pt-32 pb-20 lg:pt-40 lg:pb-28 hero-gradient text-white relative overflow-hidden">
         <!-- Background Grid Pattern -->
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        
-        <!-- Glow effects -->
-        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-teal-500/20 blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-teal-700/20 blur-3xl"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:28px_28px]"></div>
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-4xl mx-auto">
+                <!-- Badges informativos -->
                 <div class="flex flex-wrap justify-center gap-3 mb-8">
-                    <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-teal-500/10 text-teal-300 text-xs font-semibold border border-teal-500/20">
-                        <i class="fa-solid fa-headset"></i> Soporte Remoto Inmediato
+                    <span class="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-marina-500/15 text-marina-200 text-xs font-semibold border border-marina-500/30">
+                        <i class="fa-solid fa-bolt text-gumdrop-400"></i> Soporte Remoto Inmediato en Todo México
                     </span>
-                    <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-teal-500/10 text-teal-300 text-xs font-semibold border border-teal-500/20">
-                        <i class="fa-solid fa-code"></i> Ajustes en VBScript y BD
+                    <span class="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-gumdrop-500/15 text-gumdrop-200 text-xs font-semibold border border-gumdrop-500/30">
+                        <i class="fa-solid fa-code text-gumdrop-400"></i> Desarrollo VBScript, SQL Server y Formatos
                     </span>
-                    <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-slate-700/50 text-gray-300 text-xs font-semibold border border-slate-600">
-                        <i class="fa-solid fa-handshake"></i> Punto Neutro para Entregas
+                    <span class="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-white/5 text-slate-300 text-xs font-semibold border border-white/10">
+                        <i class="fa-solid fa-location-dot text-marina-400"></i> Acapulco, Gro. (Atención y Entregas)
                     </span>
                 </div>
                 
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                    Especialistas en <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-teal-200">MyBusiness POS</span>, Soluciones de Software y Presencia Digital
+                <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                    Controla tu Negocio con <span class="brand-gradient-text">MyBusiness POS</span> y Lleva tu Inventario a Internet
                 </h1>
                 
-                <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto font-light">
-                    Optimiza los cobros e inventarios de tu negocio, corrige fallas en tu punto de venta y proyecta tu marca en internet con landing pages de alta conversión.
+                <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-3xl mx-auto font-light leading-relaxed">
+                    Resolvemos fallas críticas en tu punto de venta, programamos módulos a la medida de tu operación y conectamos tu inventario físico con tu propia página web o catálogo en línea.
                 </p>
                 
-                <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20requiero%20informaci%C3%B3n%20general%20sobre%20sus%20servicios." target="_blank" class="bg-teal-600 hover:bg-teal-500 text-white px-8 py-3.5 rounded-lg font-semibold text-center transition shadow-lg hover:shadow-teal-500/25 flex justify-center items-center gap-2">
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-14">
+                    <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20necesito%20asesor%C3%ADa%20o%20soporte%20para%20mi%20negocio." target="_blank" class="bg-gumdrop-500 hover:bg-gumdrop-600 text-white px-8 py-4 rounded-xl font-semibold text-center transition shadow-lg shadow-gumdrop-500/25 flex justify-center items-center gap-2.5 text-base">
                         <i class="fa-brands fa-whatsapp text-xl"></i>
-                        Solicitar Soporte por WhatsApp
+                        Solicitar Diagnóstico por WhatsApp
                     </a>
-                    <a href="#mybusiness" class="bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-3.5 rounded-lg font-semibold text-center transition backdrop-blur-sm">
-                        Ver Soluciones
+                    <a href="#diagnostico" class="bg-marina-500/20 hover:bg-marina-500/30 border border-marina-400/40 text-white px-8 py-4 rounded-xl font-semibold text-center transition backdrop-blur-sm flex justify-center items-center gap-2 text-base">
+                        <i class="fa-solid fa-compass"></i>
+                        ¿Qué solución necesita mi negocio?
+                    </a>
+                </div>
+
+                <!-- Indicadores de Confianza / Decision Drivers -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8 border-t border-white/10 text-left">
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                        <div class="text-gumdrop-400 font-heading font-bold text-xl mb-0.5">Sin Pérdidas</div>
+                        <p class="text-xs text-slate-300">Evita frenar tus ventas por errores de base de datos o tickets.</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                        <div class="text-marina-300 font-heading font-bold text-xl mb-0.5">100% A Medida</div>
+                        <p class="text-xs text-slate-300">Adaptamos MyBusiness POS a tus reglas, no al revés.</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                        <div class="text-gumdrop-400 font-heading font-bold text-xl mb-0.5">Conexión Cloud</div>
+                        <p class="text-xs text-slate-300">Tu inventario físico sincronizado con tu catálogo web.</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                        <div class="text-marina-300 font-heading font-bold text-xl mb-0.5">Trato Directo</div>
+                        <p class="text-xs text-slate-300">Diagnóstico claro y cotización previa sin sorpresas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guía Rápida de Decisión (Ayuda al cliente a ubicarse y decidir) -->
+    <section id="diagnostico" class="py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block py-1 px-3 rounded-full bg-marina-50 text-marina-600 font-semibold text-xs uppercase tracking-wider mb-3 border border-marina-200">
+                    Guía para Tomar la Mejor Decisión
+                </span>
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-navy-900 mb-4">
+                    ¿En qué etapa o situación se encuentra tu negocio hoy?
+                </h2>
+                <p class="text-slate-600">
+                    Identifica tu escenario actual para elegir la solución exacta que te ahorrará tiempo y dinero:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Escenario 1: Urgencia / Falla -->
+                <div class="rounded-2xl p-7 bg-slate-50 border-2 border-slate-200 hover:border-marina-500 transition flex flex-col justify-between relative overflow-hidden group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-md bg-amber-100 text-amber-800">
+                                Caso 1: Urgencia Operativa
+                            </span>
+                            <i class="fa-solid fa-triangle-exclamation text-amber-500 text-xl"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-navy-900 mb-3">
+                            "Ya tengo MyBusiness POS, pero falla o me limita"
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Ideal si tu caja está detenida, marca errores de SQL, los cortes no cuadran o necesitas una función especial que el sistema normal no trae.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-gumdrop-500 mt-1"></i>
+                                <span>Conexión remota inmediata (AnyDesk / TeamViewer).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-gumdrop-500 mt-1"></i>
+                                <span>Reparación de base de datos, tickets, básculas y red.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-gumdrop-500 mt-1"></i>
+                                <span>Programación VBScript para procesos especiales.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20tengo%20un%20problema%20o%20requerimiento%20en%20mi%20MyBusiness%20POS%20actual." target="_blank" class="w-full py-3 px-4 rounded-xl bg-marina-500 hover:bg-marina-600 text-white font-semibold text-sm text-center transition flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Solicitar Soporte Técnico
+                    </a>
+                </div>
+
+                <!-- Escenario 2: Nuevo Punto de Venta -->
+                <div class="rounded-2xl p-7 bg-slate-50 border-2 border-slate-200 hover:border-marina-500 transition flex flex-col justify-between relative overflow-hidden group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-md bg-marina-100 text-marina-800">
+                                Caso 2: Implementación desde Cero
+                            </span>
+                            <i class="fa-solid fa-store text-marina-500 text-xl"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-navy-900 mb-3">
+                            "Quiero automatizar mi tienda con equipo y software"
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Ideal si aún cobras a mano o en Excel y quieres controlar inventarios, evitar robo hormiga y agilizar la fila de clientes.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-gumdrop-500 mt-1"></i>
+                                <span>Licencia oficial MyBusiness POS configurada a tu giro.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-gumdrop-500 mt-1"></i>
+                                <span>Hardware probado (Impresora, Lector, Cajón de dinero).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-gumdrop-500 mt-1"></i>
+                                <span>Capacitación práctica para ti y tus cajeros.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20quiero%20cotizar%20la%20implementaci%C3%B3n%20de%20Punto%20de%20Venta%20para%20mi%20negocio." target="_blank" class="w-full py-3 px-4 rounded-xl bg-marina-500 hover:bg-marina-600 text-white font-semibold text-sm text-center transition flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Cotizar Sistema + Equipo
+                    </a>
+                </div>
+
+                <!-- Escenario 3: Expansión a Internet / Sincronización -->
+                <div class="rounded-2xl p-7 bg-navy-900 text-white border-2 border-gumdrop-500 transition flex flex-col justify-between relative overflow-hidden shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-md bg-gumdrop-500/20 text-gumdrop-300 border border-gumdrop-500/30">
+                                Caso 3: Expansión Digital Costo Cero
+                            </span>
+                            <i class="fa-solid fa-cloud-arrow-up text-gumdrop-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-white mb-3">
+                            "Quiero vender en Internet conectado a mi Punto de Venta"
+                        </h3>
+                        <p class="text-sm text-slate-300 mb-5">
+                            Ideal si quieres que tus clientes vean tus productos y existencias reales en línea sin pagar rentas mensuales de plataformas caras.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-200 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-gumdrop-400 mt-1"></i>
+                                <span>Landing Page profesional + Catálogo / Tienda en línea.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-gumdrop-400 mt-1"></i>
+                                <span>Si vendes en físico, se actualiza el inventario en la nube.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-gumdrop-400 mt-1"></i>
+                                <span>Recepción de pedidos directo a tu WhatsApp o sistema.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20me%20interesa%20una%20Landing%20Page%20o%20Tienda%20Web%20conectada%20a%20MyBusiness%20POS." target="_blank" class="w-full py-3 px-4 rounded-xl bg-gumdrop-500 hover:bg-gumdrop-600 text-white font-semibold text-sm text-center transition flex items-center justify-center gap-2 shadow-md shadow-gumdrop-500/20">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Quiero mi Web Sincronizada
                     </a>
                 </div>
             </div>
@@ -131,77 +322,99 @@
     </section>
 
     <!-- Especialidad en MyBusiness POS -->
-    <section id="mybusiness" class="py-24 bg-white relative">
+    <section id="mybusiness" class="py-24 bg-slate-50 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 mb-6 border border-teal-100">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-marina-50 text-marina-500 mb-6 border border-marina-200 shadow-sm">
                     <i class="fa-solid fa-cash-register text-3xl"></i>
                 </div>
-                <h2 class="text-teal-600 font-semibold tracking-wide uppercase text-sm mb-2">Soporte Especializado</h2>
-                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Expertos en MyBusiness POS</h3>
-                <p class="text-gray-600">Reparación, configuración avanzada y optimización integral para que tu sistema de punto de venta nunca se detenga.</p>
+                <h2 class="text-marina-600 font-semibold tracking-wide uppercase text-sm mb-2">Soporte e Ingeniería de Software</h2>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold text-navy-900 mb-4">Especialistas en MyBusiness POS</h3>
+                <p class="text-slate-600">
+                    Conocemos a fondo la arquitectura de MyBusiness POS (formularios, scripts, COM objects y SQL Server) para darte soluciones definitivas donde otros solo reinstalan.
+                </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Service 1 -->
-                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition group">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-teal-600 shadow-sm border border-slate-100 shrink-0">
+                <div class="bg-white rounded-2xl p-8 border border-slate-200 hover:border-marina-400 hover:shadow-lg transition group">
+                    <div class="flex items-start gap-5">
+                        <div class="w-13 h-13 p-3.5 bg-marina-50 rounded-xl flex items-center justify-center text-marina-500 border border-marina-100 shrink-0 group-hover:bg-marina-500 group-hover:text-white transition">
                             <i class="fa-solid fa-id-card-clip text-xl"></i>
                         </div>
                         <div>
-                            <h4 class="text-xl font-bold text-slate-900 mb-2">Licencias y Configuración</h4>
-                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Venta de licencias oficiales, instalación desde cero y configuración inicial adaptada a las reglas y giros de tu negocio.</p>
-                            <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20necesito%20soporte/cotizaci%C3%B3n%20para%20MyBusiness%20POS." target="_blank" class="inline-flex items-center gap-2 text-teal-600 font-semibold text-sm hover:text-teal-700 transition">
-                                <i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp
+                            <h4 class="font-heading text-xl font-bold text-navy-900 mb-2">Licencias Oficiales y Puesta a Punto</h4>
+                            <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                                Venta de licencias originales, instalación limpia de SQL Server, configuración de impuestos, periféricos, usuarios, permisos y flujo de caja adaptado a tu giro comercial.
+                            </p>
+                            <div class="text-xs text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4">
+                                <strong>Resultado:</strong> Un sistema estable desde el primer día, sin bloqueos ni pérdidas de información.
+                            </div>
+                            <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20me%20interesa%20cotizar%20licencia%20y%20configuraci%C3%B3n%20de%20MyBusiness%20POS." target="_blank" class="inline-flex items-center gap-2 text-marina-600 font-semibold text-sm hover:text-gumdrop-600 transition">
+                                <i class="fa-brands fa-whatsapp text-gumdrop-500 text-base"></i> Cotizar Licencia o Instalación
                             </a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Service 2 -->
-                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition group">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-teal-600 shadow-sm border border-slate-100 shrink-0">
+                <div class="bg-white rounded-2xl p-8 border border-slate-200 hover:border-marina-400 hover:shadow-lg transition group">
+                    <div class="flex items-start gap-5">
+                        <div class="w-13 h-13 p-3.5 bg-marina-50 rounded-xl flex items-center justify-center text-marina-500 border border-marina-100 shrink-0 group-hover:bg-marina-500 group-hover:text-white transition">
                             <i class="fa-solid fa-file-code text-xl"></i>
                         </div>
                         <div>
-                            <h4 class="text-xl font-bold text-slate-900 mb-2">Programación a la Medida</h4>
-                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Creación y adaptación de scripts personalizados (VBScript) para automatizar procesos específicos que tu negocio requiere.</p>
-                            <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20necesito%20soporte/cotizaci%C3%B3n%20para%20MyBusiness%20POS." target="_blank" class="inline-flex items-center gap-2 text-teal-600 font-semibold text-sm hover:text-teal-700 transition">
-                                <i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp
+                            <h4 class="font-heading text-xl font-bold text-navy-900 mb-2">Programación a la Medida y Venta en Ruta</h4>
+                            <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                                Desarrollo de módulos en VBScript y nuevas pantallas: control de repartidores/vendedores en ruta, precios escalonados, monedero electrónico, validaciones de supervisor y reportes personalizados.
+                            </p>
+                            <div class="text-xs text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4">
+                                <strong>Resultado:</strong> Automatizas reglas únicas de tu negocio dentro del mismo punto de venta.
+                            </div>
+                            <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20requiero%20un%20desarrollo%20o%20m%C3%B3dulo%20a%20la%20medida%20en%20MyBusiness%20POS." target="_blank" class="inline-flex items-center gap-2 text-marina-600 font-semibold text-sm hover:text-gumdrop-600 transition">
+                                <i class="fa-brands fa-whatsapp text-gumdrop-500 text-base"></i> Consultar Desarrollo a Medida
                             </a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Service 3 -->
-                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition group">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-teal-600 shadow-sm border border-slate-100 shrink-0">
+                <div class="bg-white rounded-2xl p-8 border border-slate-200 hover:border-marina-400 hover:shadow-lg transition group">
+                    <div class="flex items-start gap-5">
+                        <div class="w-13 h-13 p-3.5 bg-marina-50 rounded-xl flex items-center justify-center text-marina-500 border border-marina-100 shrink-0 group-hover:bg-marina-500 group-hover:text-white transition">
                             <i class="fa-solid fa-database text-xl"></i>
                         </div>
                         <div>
-                            <h4 class="text-xl font-bold text-slate-900 mb-2">Corrección de Errores</h4>
-                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Solución experta a problemas en bases de datos, descuadres en cortes de caja, y diseño/ajuste de formatos de ticket.</p>
-                            <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20necesito%20soporte/cotizaci%C3%B3n%20para%20MyBusiness%20POS." target="_blank" class="inline-flex items-center gap-2 text-teal-600 font-semibold text-sm hover:text-teal-700 transition">
-                                <i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp
+                            <h4 class="font-heading text-xl font-bold text-navy-900 mb-2">Rescate de Bases de Datos y Corrección de Errores</h4>
+                            <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                                Solución a bases de datos dañadas o lentas, descuadres en cortes de caja o inventarios, errores de conexión en red local entre servidor y estaciones, y diseño de formatos de ticket con tu logotipo.
+                            </p>
+                            <div class="text-xs text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4">
+                                <strong>Resultado:</strong> Recuperas tu operación rápidamente sin perder tu historial de ventas.
+                            </div>
+                            <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20necesito%20corregir%20un%20error%20en%20mi%20MyBusiness%20POS." target="_blank" class="inline-flex items-center gap-2 text-marina-600 font-semibold text-sm hover:text-gumdrop-600 transition">
+                                <i class="fa-brands fa-whatsapp text-gumdrop-500 text-base"></i> Solicitar Reparación Remota
                             </a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Service 4 -->
-                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition group">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-teal-600 shadow-sm border border-slate-100 shrink-0">
+                <div class="bg-white rounded-2xl p-8 border border-slate-200 hover:border-marina-400 hover:shadow-lg transition group">
+                    <div class="flex items-start gap-5">
+                        <div class="w-13 h-13 p-3.5 bg-marina-50 rounded-xl flex items-center justify-center text-marina-500 border border-marina-100 shrink-0 group-hover:bg-marina-500 group-hover:text-white transition">
                             <i class="fa-solid fa-chalkboard-user text-xl"></i>
                         </div>
                         <div>
-                            <h4 class="text-xl font-bold text-slate-900 mb-2">Capacitación Remota</h4>
-                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Asesoría personalizada y capacitación vía remota para ti y tu personal, asegurando el uso óptimo del sistema.</p>
-                            <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20necesito%20soporte/cotizaci%C3%B3n%20para%20MyBusiness%20POS." target="_blank" class="inline-flex items-center gap-2 text-teal-600 font-semibold text-sm hover:text-teal-700 transition">
-                                <i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp
+                            <h4 class="font-heading text-xl font-bold text-navy-900 mb-2">Capacitación y Auditoría Operativa</h4>
+                            <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                                Entrenamiento paso a paso vía remota para dueños, administradores y cajeros: captura de compras, ajuste de inventarios físicos, cortes X/Z y blindaje de permisos para evitar fugas.
+                            </p>
+                            <div class="text-xs text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4">
+                                <strong>Resultado:</strong> Aprovechas el 100% de tu software y tienes certeza de tus números.
+                            </div>
+                            <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20me%20interesa%20capacitaci%C3%B3n%20para%20usar%20mejor%20MyBusiness%20POS." target="_blank" class="inline-flex items-center gap-2 text-marina-600 font-semibold text-sm hover:text-gumdrop-600 transition">
+                                <i class="fa-brands fa-whatsapp text-gumdrop-500 text-base"></i> Agendar Sesión de Capacitación
                             </a>
                         </div>
                     </div>
@@ -210,175 +423,237 @@
         </div>
     </section>
 
-    <!-- Equipamiento para Comercio -->
-    <section id="hardware" class="py-24 bg-slate-900 text-white relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Equipamiento para Comercio (Hardware POS) -->
+    <section id="hardware" class="py-24 bg-navy-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div>
-                    <h2 class="text-teal-400 font-semibold tracking-wide uppercase text-sm mb-2">Equipamiento Físico</h2>
-                    <h3 class="text-3xl md:text-4xl font-bold mb-6">Hardware POS para tu Comercio</h3>
-                    <p class="text-gray-400 mb-8 text-lg">
-                        Complementa tu software con el equipo adecuado. Ofrecemos componentes individuales y kits listos para conectar y usar en tu punto de venta.
+                    <span class="inline-block py-1 px-3 rounded-full bg-marina-500/20 text-marina-300 font-semibold text-xs uppercase tracking-wider mb-3 border border-marina-500/30">
+                        Equipamiento Físico Garantizado
+                    </span>
+                    <h3 class="font-heading text-3xl md:text-4xl font-bold mb-6">Hardware POS Compatible y Listo para Trabajar</h3>
+                    <p class="text-slate-300 mb-8 text-lg leading-relaxed">
+                        Evita comprar equipos genéricos que se desconfiguran o no abren el cajón. Seleccionamos hardware de uso rudo 100% probado con MyBusiness POS.
                     </p>
                     
-                    <ul class="space-y-6 mb-10">
-                        <li class="flex items-start bg-slate-800/50 p-4 rounded-xl border border-slate-700">
-                            <div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center text-teal-400 mr-4 shrink-0 border border-slate-600">
-                                <i class="fa-solid fa-print"></i>
+                    <ul class="space-y-5 mb-10">
+                        <li class="flex items-start bg-navy-800/80 p-4 rounded-xl border border-white/10 hover:border-marina-400/50 transition">
+                            <div class="w-11 h-11 rounded-lg bg-marina-500/20 flex items-center justify-center text-marina-300 mr-4 shrink-0 border border-marina-500/30">
+                                <i class="fa-solid fa-print text-lg"></i>
                             </div>
                             <div>
-                                <h5 class="font-bold text-white mb-1">Impresoras Térmicas de Tickets</h5>
-                                <p class="text-gray-400 text-sm">Modelos rápidos y eficientes de 80mm y 58mm para recibos claros y sin tinta.</p>
+                                <h5 class="font-heading font-bold text-white mb-1">Impresoras Térmicas de Tickets (58mm y 80mm)</h5>
+                                <p class="text-slate-300 text-sm">Alta velocidad de impresión, corte automático y conexión USB/Red sin gasto en tinta.</p>
                             </div>
                         </li>
-                        <li class="flex items-start bg-slate-800/50 p-4 rounded-xl border border-slate-700">
-                            <div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center text-teal-400 mr-4 shrink-0 border border-slate-600">
-                                <i class="fa-solid fa-barcode"></i>
+                        <li class="flex items-start bg-navy-800/80 p-4 rounded-xl border border-white/10 hover:border-marina-400/50 transition">
+                            <div class="w-11 h-11 rounded-lg bg-gumdrop-500/20 flex items-center justify-center text-gumdrop-300 mr-4 shrink-0 border border-gumdrop-500/30">
+                                <i class="fa-solid fa-barcode text-lg"></i>
                             </div>
                             <div>
-                                <h5 class="font-bold text-white mb-1">Lectores de Código de Barras</h5>
-                                <p class="text-gray-400 text-sm">Escáneres láser de mano u omnidireccionales para agilizar el cobro en caja.</p>
+                                <h5 class="font-heading font-bold text-white mb-1">Lectores de Código de Barras 1D / 2D (QR)</h5>
+                                <p class="text-slate-300 text-sm">Escáneres láser de pistola, inalámbricos o de mostrador omnidireccionales para cobro ultrarrápido.</p>
                             </div>
                         </li>
-                        <li class="flex items-start bg-slate-800/50 p-4 rounded-xl border border-slate-700">
-                            <div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center text-teal-400 mr-4 shrink-0 border border-slate-600">
-                                <i class="fa-solid fa-box-archive"></i>
+                        <li class="flex items-start bg-navy-800/80 p-4 rounded-xl border border-white/10 hover:border-marina-400/50 transition">
+                            <div class="w-11 h-11 rounded-lg bg-marina-500/20 flex items-center justify-center text-marina-300 mr-4 shrink-0 border border-marina-500/30">
+                                <i class="fa-solid fa-box-archive text-lg"></i>
                             </div>
                             <div>
-                                <h5 class="font-bold text-white mb-1">Cajones de Dinero Automáticos</h5>
-                                <p class="text-gray-400 text-sm">Resistentes, seguros y con apertura automática al imprimir el ticket de venta.</p>
+                                <h5 class="font-heading font-bold text-white mb-1">Cajones de Dinero y Equipos de Cómputo</h5>
+                                <p class="text-slate-300 text-sm">Estructura metálica reforzada con apertura automática por pulso RJ11 al imprimir cada ticket.</p>
                             </div>
                         </li>
                     </ul>
                 </div>
                 
                 <div class="relative">
-                    <div class="bg-teal-900/30 border border-teal-500/30 rounded-2xl p-8 text-center relative z-10 backdrop-blur-sm">
-                        <div class="w-16 h-16 mx-auto bg-slate-800 rounded-full flex items-center justify-center text-teal-400 mb-6 shadow-lg border border-slate-600">
+                    <div class="bg-navy-800/90 border border-marina-500/40 rounded-3xl p-8 md:p-10 relative z-10 backdrop-blur-sm shadow-2xl">
+                        <div class="w-16 h-16 mx-auto bg-marina-500/20 rounded-2xl flex items-center justify-center text-gumdrop-400 mb-6 border border-gumdrop-500/30">
                             <i class="fa-solid fa-handshake-angle text-2xl"></i>
                         </div>
-                        <h4 class="text-2xl font-bold text-white mb-4">Logística y Entregas</h4>
-                        <p class="text-gray-300 mb-6">
-                            Brindamos <strong>atención remota eficiente</strong> para todo lo relacionado con software y configuración. 
+                        <h4 class="font-heading text-2xl font-bold text-white text-center mb-4">Modalidad de Atención y Entregas</h4>
+                        <p class="text-slate-300 text-center mb-6 text-sm leading-relaxed">
+                            Para que tengas la máxima agilidad y seguridad, operamos bajo un esquema híbrido transparente:
                         </p>
-                        <div class="bg-slate-900 rounded-xl p-5 border border-slate-700">
-                            <p class="text-teal-100 text-sm">
-                                <i class="fa-solid fa-circle-info text-teal-500 mr-2"></i>
-                                Para demostraciones y entrega física de equipos, nos coordinamos en un <strong>punto neutro / plaza comercial</strong> conveniente y seguro para ambas partes.
-                            </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="bg-navy-900/90 rounded-xl p-4 border border-white/10 flex items-start gap-3.5">
+                                <i class="fa-solid fa-laptop-code text-gumdrop-400 text-lg mt-1"></i>
+                                <div>
+                                    <h5 class="font-semibold text-white text-sm">Software y Soporte: 100% Remoto Inmediato</h5>
+                                    <p class="text-slate-400 text-xs mt-1">Te atendemos al instante en tu pantalla sin que tengas que esperar traslados ni desmontar tus equipos.</p>
+                                </div>
+                            </div>
+                            <div class="bg-navy-900/90 rounded-xl p-4 border border-white/10 flex items-start gap-3.5">
+                                <i class="fa-solid fa-shield-halved text-marina-400 text-lg mt-1"></i>
+                                <div>
+                                    <h5 class="font-semibold text-white text-sm">Hardware POS: Punto Neutro en Acapulco</h5>
+                                    <p class="text-slate-400 text-xs mt-1">Para entrega física de equipos y demostraciones en Acapulco, nos coordinamos en una plaza comercial o punto neutro cómodo y seguro para ambas partes.</p>
+                                </div>
+                            </div>
                         </div>
                         
-                        <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20requiero%20informaci%C3%B3n%20general%20sobre%20sus%20servicios." target="_blank" class="mt-8 inline-block bg-teal-600 hover:bg-teal-500 text-white px-8 py-3 rounded-lg font-semibold text-center transition w-full sm:w-auto shadow-[0_0_15px_rgba(20,184,166,0.3)]">
-                            Cotizar Hardware POS
+                        <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20me%20interesa%20cotizar%20Hardware%20POS%20(impresora,%20lector%20o%20caj%C3%B3n)." target="_blank" class="w-full bg-gumdrop-500 hover:bg-gumdrop-600 text-white px-8 py-4 rounded-xl font-semibold text-center transition flex items-center justify-center gap-2 shadow-lg shadow-gumdrop-500/25">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            Consultar Existencias y Precios de Hardware
                         </a>
                     </div>
                     
                     <!-- Decorative elements -->
-                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-teal-500/20 rounded-full blur-2xl"></div>
-                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-teal-600/20 rounded-full blur-2xl"></div>
+                    <div class="absolute -top-10 -right-10 w-44 h-44 bg-marina-500/20 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-44 h-44 bg-gumdrop-500/20 rounded-full blur-3xl"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Servicios Digitales y Web -->
-    <section id="web" class="py-24 bg-slate-50 relative">
+    <!-- Servicios Digitales, Web y Sincronización con MyBusiness POS -->
+    <section id="web" class="py-24 bg-white relative border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-teal-600 font-semibold tracking-wide uppercase text-sm mb-2">Incursión Digital</h2>
-                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Servicios Digitales y Web</h3>
-                <p class="text-gray-600">Proyecta profesionalismo y capta más clientes en internet con nuestras soluciones web creadas específicamente para negocios y profesionistas.</p>
+                <span class="inline-block py-1 px-3 rounded-full bg-gumdrop-50 text-gumdrop-600 font-semibold text-xs uppercase tracking-wider mb-3 border border-gumdrop-200">
+                    Innovación para Comercios
+                </span>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold text-navy-900 mb-4">
+                    Tu Tienda en Línea Conectada a MyBusiness POS (Infraestructura Costo Cero)
+                </h3>
+                <p class="text-slate-600">
+                    Olvídate de capturar tus productos dos veces o pagar mensualidades caras de Shopify. Conectamos tu base de datos local con la nube para que tu inventario esté siempre al día.
+                </p>
             </div>
 
+            <!-- Diagrama visual del puente MyBusiness POS -> Nube -->
+            <div class="bg-slate-50 rounded-3xl p-8 md:p-10 border border-slate-200 mb-14 shadow-sm">
+                <h4 class="font-heading text-center text-lg font-bold text-navy-900 mb-8">
+                    ¿Cómo funciona nuestra sincronización automática?
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <!-- Paso A -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-marina-50 text-marina-500 flex items-center justify-center text-2xl mb-4 border border-marina-100">
+                            <i class="fa-solid fa-cash-register"></i>
+                        </div>
+                        <span class="text-xs font-bold text-marina-600 uppercase">1. En tu Mostrador Físico</span>
+                        <h5 class="font-heading font-bold text-navy-900 mt-1 mb-2">Vendes o Recibes Mercancía</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Cobras normalmente en tu MyBusiness POS o actualizas un precio/existencia en tu computadora local.
+                        </p>
+                    </div>
+
+                    <!-- Paso B -->
+                    <div class="bg-navy-900 text-white p-6 rounded-2xl border-2 border-gumdrop-500 text-center shadow-lg relative">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gumdrop-500/20 text-gumdrop-400 flex items-center justify-center text-2xl mb-4 border border-gumdrop-500/30">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gumdrop-400 uppercase">2. Sincronización Inteligente</span>
+                        <h5 class="font-heading font-bold text-white mt-1 mb-2">Actualización en la Nube</h5>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Nuestro conector detecta el cambio en SQL Server y actualiza automáticamente el catálogo en la nube en segundos.
+                        </p>
+                    </div>
+
+                    <!-- Paso C -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gumdrop-50 text-gumdrop-600 flex items-center justify-center text-2xl mb-4 border border-gumdrop-100">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gumdrop-600 uppercase">3. En tu Sitio Web 24/7</span>
+                        <h5 class="font-heading font-bold text-navy-900 mt-1 mb-2">Tus Clientes Compran</h5>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Tus clientes consultan precios y existencias reales desde su celular y te envían el pedido listo por WhatsApp.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Servicios Digitales -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Web Service 1 -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:-translate-y-1 transition duration-300">
-                    <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center text-teal-600 mb-5">
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-marina-400 hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-marina-500/10 rounded-xl flex items-center justify-center text-marina-600 mb-5">
                         <i class="fa-solid fa-rocket text-xl"></i>
                     </div>
-                    <h4 class="text-lg font-bold text-slate-900 mb-3">Landing Pages</h4>
-                    <p class="text-gray-600 text-sm mb-4">Páginas de alta velocidad y un solo objetivo: vender. Optimizadas para recibir tráfico y convertir visitantes vía WhatsApp.</p>
+                    <h4 class="font-heading text-lg font-bold text-navy-900 mb-2">Landing Pages de Conversión</h4>
+                    <p class="text-slate-600 text-sm">Páginas ultrarrápidas diseñadas para explicar tus servicios con claridad y convertir visitantes en prospectos vía WhatsApp.</p>
                 </div>
 
-                <!-- Web Service 2 -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:-translate-y-1 transition duration-300">
-                    <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center text-teal-600 mb-5">
-                        <i class="fa-solid fa-book-open text-xl"></i>
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-gumdrop-500 hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-gumdrop-500/10 rounded-xl flex items-center justify-center text-gumdrop-600 mb-5">
+                        <i class="fa-solid fa-store text-xl"></i>
                     </div>
-                    <h4 class="text-lg font-bold text-slate-900 mb-3">Catálogos Interactivos</h4>
-                    <p class="text-gray-600 text-sm mb-4">Muestra tus productos en línea de forma elegante, sin pagar costosos mantenimientos mensuales de tiendas complejas.</p>
+                    <h4 class="font-heading text-lg font-bold text-navy-900 mb-2">Catálogo Web Ligado al POS</h4>
+                    <p class="text-slate-600 text-sm">Muestra tus productos con existencias reales conectadas a MyBusiness POS, alojado en arquitectura moderna sin rentas mensuales de servidor.</p>
                 </div>
 
-                <!-- Web Service 3 -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:-translate-y-1 transition duration-300">
-                    <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center text-teal-600 mb-5">
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-marina-400 hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-marina-500/10 rounded-xl flex items-center justify-center text-marina-600 mb-5">
                         <i class="fa-regular fa-address-card text-xl"></i>
                     </div>
-                    <h4 class="text-lg font-bold text-slate-900 mb-3">Tarjetas Digitales</h4>
-                    <p class="text-gray-600 text-sm mb-4">Tarjetas de presentación web y currículums online para que compartas tu perfil profesional con un solo enlace.</p>
+                    <h4 class="font-heading text-lg font-bold text-navy-900 mb-2">Tarjetas Digitales con QR</h4>
+                    <p class="text-slate-600 text-sm">Tu perfil profesional interactivo con botón de guardado directo en agenda (.VCF), ubicación GPS y enlaces de contacto.</p>
                 </div>
 
-                <!-- Web Service 4 -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:-translate-y-1 transition duration-300">
-                    <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center text-teal-600 mb-5">
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-gumdrop-500 hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-gumdrop-500/10 rounded-xl flex items-center justify-center text-gumdrop-600 mb-5">
                         <i class="fa-solid fa-bullhorn text-xl"></i>
                     </div>
-                    <h4 class="text-lg font-bold text-slate-900 mb-3">Presencia Local</h4>
-                    <p class="text-gray-600 text-sm mb-4">Estrategias de posicionamiento y publicidad básica para que tu negocio destaque en tu ciudad y zona de influencia.</p>
+                    <h4 class="font-heading text-lg font-bold text-navy-900 mb-2">Dominio y Presencia Local</h4>
+                    <p class="text-slate-600 text-sm">Aprovecha tu propio nombre de dominio `.com` para proyectar solidez empresarial y aparecer en búsquedas de tu ciudad.</p>
                 </div>
             </div>
             
             <div class="mt-12 text-center">
-                <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20me%20interesa%20una%20Landing%20Page%20o%20Cat%C3%A1logo%20Digital." target="_blank" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-8 py-3.5 rounded-lg font-semibold transition shadow-lg">
-                    <i class="fa-solid fa-globe"></i> Cotizar Proyecto Web
+                <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20quiero%20informaci%C3%B3n%20sobre%20la%20Landing%20Page%20y%20Tienda%20conectada%20a%20MyBusiness%20POS." target="_blank" class="inline-flex items-center justify-center gap-2.5 bg-marina-500 hover:bg-marina-600 text-white px-8 py-4 rounded-xl font-semibold transition shadow-lg shadow-marina-500/20">
+                    <i class="fa-solid fa-globe"></i> Cotizar Mi Proyecto Web
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Proceso de Trabajo -->
-    <section id="proceso" class="py-24 bg-white">
+    <section id="proceso" class="py-24 bg-slate-50 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Nuestro Proceso de Trabajo</h2>
-                <p class="text-gray-600">Simple, directo y diseñado para resolver tus problemas técnicos lo más rápido posible.</p>
+                <span class="text-marina-600 font-semibold uppercase text-xs tracking-wider">Transparencia Total</span>
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-navy-900 mt-1 mb-4">Nuestro Proceso de Trabajo</h2>
+                <p class="text-slate-600">Sin tecnicismos complicados ni costos ocultos. Así resolvemos tu requerimiento en 3 pasos:</p>
             </div>
 
             <div class="relative">
                 <!-- Line connecting steps (desktop) -->
-                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-slate-100 -translate-y-1/2 z-0"></div>
+                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-slate-200 -translate-y-1/2 z-0"></div>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-10 relative z-10">
                     <!-- Step 1 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center relative">
-                        <div class="w-16 h-16 mx-auto bg-teal-600 rounded-full flex items-center justify-center text-white font-bold text-2xl mb-6 shadow-md shadow-teal-500/30 border-4 border-white">
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center relative">
+                        <div class="w-16 h-16 mx-auto bg-marina-500 rounded-2xl flex items-center justify-center text-white font-heading font-bold text-2xl mb-6 shadow-md shadow-marina-500/30 border-4 border-white">
                             1
                         </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-3">Contacto Inicial</h4>
-                        <p class="text-gray-600 text-sm">
-                            Envíanos un mensaje por <strong>WhatsApp</strong> explicándonos tu necesidad, la falla en tu sistema o el proyecto web que tienes en mente.
+                        <h4 class="font-heading text-xl font-bold text-navy-900 mb-3">Contacto por WhatsApp</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Nos escribes contándonos qué falla presenta tu MyBusiness POS, qué módulo deseas programar o qué equipo necesitas.
                         </p>
                     </div>
 
                     <!-- Step 2 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center relative">
-                        <div class="w-16 h-16 mx-auto bg-teal-600 rounded-full flex items-center justify-center text-white font-bold text-2xl mb-6 shadow-md shadow-teal-500/30 border-4 border-white">
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center relative">
+                        <div class="w-16 h-16 mx-auto bg-marina-500 rounded-2xl flex items-center justify-center text-white font-heading font-bold text-2xl mb-6 shadow-md shadow-marina-500/30 border-4 border-white">
                             2
                         </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-3">Diagnóstico / Cotización</h4>
-                        <p class="text-gray-600 text-sm">
-                            Realizamos un <strong>diagnóstico de forma remota</strong> para evaluar el problema o te preparamos un presupuesto claro sin compromisos.
+                        <h4 class="font-heading text-xl font-bold text-navy-900 mb-3">Diagnóstico y Presupuesto</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Revisamos el caso vía remota y te entregamos una propuesta clara con el alcance exacto, tiempo de entrega y costo fijo.
                         </p>
                     </div>
 
                     <!-- Step 3 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center relative">
-                        <div class="w-16 h-16 mx-auto bg-teal-600 rounded-full flex items-center justify-center text-white font-bold text-2xl mb-6 shadow-md shadow-teal-500/30 border-4 border-white">
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center relative">
+                        <div class="w-16 h-16 mx-auto bg-gumdrop-500 rounded-2xl flex items-center justify-center text-white font-heading font-bold text-2xl mb-6 shadow-md shadow-gumdrop-500/30 border-4 border-white">
                             3
                         </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-3">Solución y Entrega</h4>
-                        <p class="text-gray-600 text-sm">
-                            Resolvemos la falla mediante <strong>soporte remoto</strong> inmediato, o si es equipo físico, nos citamos en plaza comercial para la entrega.
+                        <h4 class="font-heading text-xl font-bold text-navy-900 mb-3">Solución y Garantía</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Aplicamos la solución frente a ti vía remota (o entregamos tu hardware en punto acordado) y verificamos que todo opere al 100%.
                         </p>
                     </div>
                 </div>
@@ -386,57 +661,102 @@
         </div>
     </section>
 
+    <!-- Preguntas Frecuentes (Ayuda clave para eliminar dudas antes de contactar) -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-gumdrop-600 font-semibold uppercase text-xs tracking-wider">Resuelve tus Dudas</span>
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-navy-900 mt-1 mb-4">Preguntas Frecuentes Antes de Contratar</h2>
+                <p class="text-slate-600">Respuestas directas a las dudas más comunes de nuestros clientes:</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <h4 class="font-heading font-bold text-navy-900 text-base mb-2 flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-question text-marina-500"></i>
+                        ¿Es seguro el soporte remoto? ¿Se puede perder mi información?
+                    </h4>
+                    <p class="text-sm text-slate-600 leading-relaxed pl-7">
+                        Totalmente seguro. Tú ves en tu pantalla cada movimiento que realizamos en tiempo real y antes de cualquier ajuste en SQL Server o MyBusiness POS generamos un respaldo completo de tu base de datos.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <h4 class="font-heading font-bold text-navy-900 text-base mb-2 flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-question text-marina-500"></i>
+                        ¿Qué versiones de MyBusiness POS manejan?
+                    </h4>
+                    <p class="text-sm text-slate-600 leading-relaxed pl-7">
+                        Trabajamos con todas las versiones comerciales (incluyendo v2011, v2012, v2017, v20 y versiones recientes), tanto en estaciones individuales como en redes multipunto y sincronización de sucursales.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <h4 class="font-heading font-bold text-navy-900 text-base mb-2 flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-question text-gumdrop-500"></i>
+                        ¿Realmente se puede tener una tienda en línea costo cero en mensualidades ligada a mi POS?
+                    </h4>
+                    <p class="text-sm text-slate-600 leading-relaxed pl-7">
+                        Sí. Utilizamos servicios gratuitos de nivel empresarial en la nube para alojar tu web y sincronizar los datos de productos y existencias desde tu MyBusiness POS. Solo necesitas tu dominio anual y la implementación inicial.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
-    <footer class="bg-slate-900 text-white pt-16 pb-8 border-t-4 border-teal-600">
+    <footer class="bg-navy-950 text-white pt-16 pb-8 border-t-4 border-marina-500">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
                 <!-- Brand -->
                 <div class="col-span-1 md:col-span-2 lg:col-span-5">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 bg-teal-600 rounded flex items-center justify-center text-white font-bold text-xl">
+                        <div class="w-10 h-10 brand-gradient-bg rounded-xl flex items-center justify-center text-white font-heading font-bold text-xl">
                             F1
                         </div>
-                        <span class="font-bold text-2xl tracking-tight">F1 Informática</span>
+                        <span class="font-heading font-bold text-2xl tracking-tight">F1 Informática</span>
                     </div>
-                    <p class="text-teal-400 font-medium mb-4">informaticaacapulco.com</p>
-                    <p class="text-gray-400 text-sm mb-6 max-w-md">
-                        Especialistas en MyBusiness POS, desarrollo de landing pages y soluciones tecnológicas a medida. Transformamos la forma en que operas y vendes.
+                    <p class="text-gumdrop-400 font-medium mb-4">informaticaacapulco.com</p>
+                    <p class="text-slate-400 text-sm mb-6 max-w-md leading-relaxed">
+                        Especialistas en MyBusiness POS, programación a la medida, equipamiento punto de venta y páginas web sincronizadas con tu inventario físico.
                     </p>
                     
-                    <div class="bg-slate-800 p-4 rounded-lg border border-slate-700 max-w-md inline-block">
-                        <p class="text-xs text-gray-300 flex items-start gap-2">
-                            <i class="fa-solid fa-shield-halved text-teal-500 mt-0.5"></i>
-                            <span>Nuestros servicios de software se prestan de <strong>forma remota</strong>. Para la entrega física de hardware POS, acordamos <strong>puntos neutros (plazas comerciales)</strong> por seguridad y comodidad.</span>
+                    <div class="bg-navy-900 p-4 rounded-xl border border-white/10 max-w-md inline-block">
+                        <p class="text-xs text-slate-300 flex items-start gap-2.5 leading-relaxed">
+                            <i class="fa-solid fa-shield-halved text-gumdrop-400 mt-0.5 text-sm"></i>
+                            <span>Soporte de software <strong>100% remoto</strong> a nivel nacional. Entregas de hardware POS en Acapulco en <strong>puntos neutros (plazas comerciales)</strong> o ubicación acordada.</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- Links -->
                 <div class="lg:col-span-3">
-                    <h4 class="text-lg font-semibold mb-4 text-white">Navegación</h4>
+                    <h4 class="font-heading text-lg font-semibold mb-4 text-white">Secciones</h4>
                     <ul class="space-y-3">
-                        <li><a href="#inicio" class="text-gray-400 hover:text-teal-400 transition text-sm flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Inicio</a></li>
-                        <li><a href="#mybusiness" class="text-gray-400 hover:text-teal-400 transition text-sm flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> MyBusiness POS</a></li>
-                        <li><a href="#hardware" class="text-gray-400 hover:text-teal-400 transition text-sm flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Hardware POS</a></li>
-                        <li><a href="#web" class="text-gray-400 hover:text-teal-400 transition text-sm flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Servicios Web</a></li>
+                        <li><a href="#inicio" class="text-slate-400 hover:text-gumdrop-400 transition text-sm flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-marina-400"></i> Inicio</a></li>
+                        <li><a href="#diagnostico" class="text-slate-400 hover:text-gumdrop-400 transition text-sm flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-marina-400"></i> Guía de Decisión</a></li>
+                        <li><a href="#mybusiness" class="text-slate-400 hover:text-gumdrop-400 transition text-sm flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-marina-400"></i> MyBusiness POS</a></li>
+                        <li><a href="#hardware" class="text-slate-400 hover:text-gumdrop-400 transition text-sm flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-marina-400"></i> Hardware POS</a></li>
+                        <li><a href="#web" class="text-slate-400 hover:text-gumdrop-400 transition text-sm flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-marina-400"></i> Tienda Web Sincronizada</a></li>
+                        <li><a href="adan/index.html" class="text-slate-400 hover:text-gumdrop-400 transition text-sm flex items-center gap-2"><i class="fa-solid fa-id-badge text-xs text-gumdrop-400"></i> Tarjeta Digital (Adán Vargas)</a></li>
                     </ul>
                 </div>
 
                 <!-- Horarios / Contacto -->
                 <div class="lg:col-span-4">
-                    <h4 class="text-lg font-semibold mb-4 text-white">Atención y Contacto</h4>
-                    <ul class="space-y-4 text-sm text-gray-400">
+                    <h4 class="font-heading text-lg font-semibold mb-4 text-white">Atención Directa</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
                         <li class="flex items-start gap-3">
-                            <i class="fa-regular fa-clock mt-1 text-teal-500"></i>
+                            <i class="fa-regular fa-clock mt-1 text-gumdrop-400"></i>
                             <div>
-                                <strong class="text-white block mb-1">Horarios de Atención (WhatsApp)</strong>
+                                <strong class="text-white block mb-1">Horario de Atención</strong>
                                 <p>Lunes a Viernes: 9:00 am - 6:00 pm</p>
                                 <p>Sábados: 10:00 am - 2:00 pm</p>
                             </div>
                         </li>
                         <li class="flex items-center gap-3 pt-2">
-                            <i class="fa-solid fa-phone text-teal-500"></i>
-                            <a href="https://wa.me/527445363347" target="_blank" class="text-white hover:text-teal-400 transition text-lg font-medium">
+                            <i class="fa-brands fa-whatsapp text-gumdrop-400 text-lg"></i>
+                            <a href="https://wa.me/527445363347" target="_blank" class="text-white hover:text-gumdrop-400 transition text-lg font-semibold">
                                 +52 744 536 3347
                             </a>
                         </li>
@@ -444,23 +764,23 @@
                 </div>
             </div>
             
-            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500 text-sm">
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">
                     &copy; 2026 F1 Informática. Todos los derechos reservados.
                 </p>
-                <div class="text-gray-500 text-sm">
-                    Dominio Oficial: <a href="https://informaticaacapulco.com" class="text-teal-600 hover:text-teal-400">informaticaacapulco.com</a>
+                <div class="text-slate-500 text-sm">
+                    Dominio Oficial: <a href="https://informaticaacapulco.com" class="text-marina-400 hover:text-gumdrop-400 font-medium">informaticaacapulco.com</a>
                 </div>
             </div>
         </div>
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20requiero%20informaci%C3%B3n%20general%20sobre%20sus%20servicios." target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-lg hover:bg-[#20bd5a] hover:scale-110 transition-all duration-300 z-50 animate-bounce hover:animate-none" title="Chatear en WhatsApp">
+    <a href="https://wa.me/527445363347?text=Hola%20F1%20Inform%C3%A1tica,%20requiero%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-lg hover:bg-[#20bd5a] hover:scale-110 transition-all duration-300 z-50" title="Chatear en WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <!-- Simple script for navbar scroll effect -->
+    <!-- Scripts -->
     <script>
         window.addEventListener('scroll', () => {
             const navbar = document.getElementById('navbar');
@@ -473,6 +793,17 @@
                 navContainer.classList.replace('h-16', 'h-20');
             }
         });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
     </script>
 </body>
 </html>

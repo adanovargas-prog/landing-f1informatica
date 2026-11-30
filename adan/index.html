@@ -5,19 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adán Vargas Abarca | F1 Informática</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
                     },
                     colors: {
-                        dark: '#0b1325',
-                        primary: '#00d29d',
-                        secondary: '#0f4c81',
+                        dark: '#0B1528',
+                        marina: '#4F84C4',   /* PANTONE 17-4041 TCX Marina (Principal) */
+                        gumdrop: '#2EA785',  /* PANTONE 16-5825 TCX Gumdrop Green (Secundario) */
                     }
                 }
             }
@@ -25,23 +26,23 @@
     </script>
     <style>
         body {
-            background-color: #0b1325;
+            background-color: #0B1528;
             color: white;
-            background-image: radial-gradient(circle at top right, rgba(15, 76, 129, 0.3) 0%, transparent 40%),
-                              radial-gradient(circle at bottom left, rgba(0, 210, 157, 0.2) 0%, transparent 40%);
+            background-image: radial-gradient(circle at top right, rgba(79, 132, 196, 0.28) 0%, transparent 45%),
+                              radial-gradient(circle at bottom left, rgba(46, 167, 133, 0.22) 0%, transparent 45%);
             min-height: 100vh;
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(19, 32, 56, 0.75);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(79, 132, 196, 0.3);
         }
         .btn-gradient {
-            background: linear-gradient(135deg, #00d29d 0%, #0f4c81 100%);
+            background: linear-gradient(135deg, #4F84C4 0%, #2EA785 100%);
         }
         .btn-gradient:hover {
-            background: linear-gradient(135deg, #0f4c81 0%, #00d29d 100%);
+            background: linear-gradient(135deg, #2EA785 0%, #4F84C4 100%);
         }
     </style>
 </head>
@@ -52,18 +53,18 @@
         <!-- Header -->
         <div class="relative pt-12 pb-6 px-6 text-center border-b border-white/10">
             <!-- Decorative circle -->
-            <div class="absolute -top-16 -right-16 w-32 h-32 bg-primary/20 rounded-full blur-2xl"></div>
+            <div class="absolute -top-16 -right-16 w-32 h-32 bg-marina/25 rounded-full blur-2xl"></div>
             
-            <div class="w-28 h-28 mx-auto bg-white rounded-full p-1 shadow-lg shadow-primary/30 mb-4 relative z-10 flex items-center justify-center">
-                <img src="LogoF1InformaticaDigital.png" alt="F1 Informática Logo" class="w-full h-full object-cover rounded-full" onerror="this.src='https://ui-avatars.com/api/?name=F1+Informatica&background=0b1325&color=00d29d'">
+            <div class="w-28 h-28 mx-auto bg-white rounded-full p-1 shadow-lg shadow-marina/30 mb-4 relative z-10 flex items-center justify-center border-2 border-gumdrop">
+                <img src="LogoF1InformaticaDigital.png" alt="F1 Informática Logo" class="w-full h-full object-cover rounded-full" onerror="this.src='https://ui-avatars.com/api/?name=F1+Informatica&background=0B1528&color=2EA785'">
             </div>
             
-            <h1 class="text-2xl font-bold tracking-tight mb-1">Adán Vargas Abarca</h1>
-            <h2 class="text-primary font-medium mb-3">F1 Informática</h2>
+            <h1 class="font-heading text-2xl font-bold tracking-tight mb-1">Adán Vargas Abarca</h1>
+            <h2 class="font-heading text-gumdrop font-semibold mb-3">F1 Informática</h2>
             
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/30 border border-secondary/50 text-xs font-semibold text-blue-100">
-                <i class="fa-solid fa-certificate text-primary"></i>
-                Distribuidor Autorizado
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-marina/20 border border-marina/40 text-xs font-semibold text-blue-100">
+                <i class="fa-solid fa-certificate text-gumdrop"></i>
+                Especialista MyBusiness POS & Soluciones TI
             </div>
         </div>
 
@@ -72,41 +73,41 @@
             <div class="grid grid-cols-4 gap-4">
                 <!-- WhatsApp -->
                 <a href="https://wa.me/527445363347?text=Hola%20Ad%C3%A1n,%20vi%20tu%20tarjeta%20digital%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n." target="_blank" class="flex flex-col items-center gap-2 group">
-                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl text-[#25D366] group-hover:bg-[#25D366] group-hover:text-white transition-all duration-300 shadow-lg border border-white/5">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl text-[#25D366] group-hover:bg-[#25D366] group-hover:text-white transition-all duration-300 shadow-lg border border-white/10">
                         <i class="fa-brands fa-whatsapp"></i>
                     </div>
-                    <span class="text-[10px] text-gray-300 group-hover:text-white transition-colors">WhatsApp</span>
+                    <span class="text-[11px] text-slate-300 group-hover:text-white transition-colors">WhatsApp</span>
                 </a>
                 
                 <!-- Phone -->
                 <a href="tel:+527445363347" class="flex flex-col items-center gap-2 group">
-                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl text-primary group-hover:bg-primary group-hover:text-dark transition-all duration-300 shadow-lg border border-white/5">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl text-gumdrop group-hover:bg-gumdrop group-hover:text-white transition-all duration-300 shadow-lg border border-white/10">
                         <i class="fa-solid fa-phone"></i>
                     </div>
-                    <span class="text-[10px] text-gray-300 group-hover:text-white transition-colors">Llamar</span>
+                    <span class="text-[11px] text-slate-300 group-hover:text-white transition-colors">Llamar</span>
                 </a>
                 
                 <!-- Email -->
                 <a href="mailto:f1informatica.adan@gmail.com" class="flex flex-col items-center gap-2 group">
-                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl text-blue-400 group-hover:bg-blue-400 group-hover:text-white transition-all duration-300 shadow-lg border border-white/5">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl text-marina group-hover:bg-marina group-hover:text-white transition-all duration-300 shadow-lg border border-white/10">
                         <i class="fa-regular fa-envelope"></i>
                     </div>
-                    <span class="text-[10px] text-gray-300 group-hover:text-white transition-colors">Correo</span>
+                    <span class="text-[11px] text-slate-300 group-hover:text-white transition-colors">Correo</span>
                 </a>
                 
                 <!-- Website -->
                 <a href="https://informaticaacapulco.com" target="_blank" class="flex flex-col items-center gap-2 group">
-                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl text-indigo-400 group-hover:bg-indigo-400 group-hover:text-white transition-all duration-300 shadow-lg border border-white/5">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl text-sky-400 group-hover:bg-marina group-hover:text-white transition-all duration-300 shadow-lg border border-white/10">
                         <i class="fa-solid fa-globe"></i>
                     </div>
-                    <span class="text-[10px] text-gray-300 group-hover:text-white transition-colors">Sitio Web</span>
+                    <span class="text-[11px] text-slate-300 group-hover:text-white transition-colors">Sitio Web</span>
                 </a>
             </div>
         </div>
 
         <!-- Main Button -->
         <div class="px-6 py-6 border-b border-white/10">
-            <a href="contacto.vcf" download="Adan_F1_Informatica.vcf" class="w-full btn-gradient py-3.5 rounded-xl font-semibold flex items-center justify-center gap-3 transition-all duration-300 shadow-[0_0_15px_rgba(0,210,157,0.4)] hover:shadow-[0_0_20px_rgba(0,210,157,0.6)] hover:-translate-y-0.5">
+            <a href="contacto.vcf" download="Adan_F1_Informatica.vcf" class="w-full btn-gradient py-3.5 rounded-xl font-heading font-semibold flex items-center justify-center gap-3 transition-all duration-300 shadow-[0_0_18px_rgba(79,132,196,0.35)] hover:shadow-[0_0_22px_rgba(46,167,133,0.5)] hover:-translate-y-0.5">
                 <i class="fa-solid fa-user-plus text-lg"></i>
                 Guardar en Contactos
             </a>
@@ -114,49 +115,49 @@
 
         <!-- Services -->
         <div class="px-6 py-6 border-b border-white/10">
-            <h3 class="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-4">Nuestros Servicios</h3>
-            <ul class="space-y-4">
+            <h3 class="font-heading text-xs font-semibold text-slate-300 uppercase tracking-wider mb-4">Especialidades y Soluciones</h3>
+            <ul class="space-y-3.5">
                 <li class="flex items-start gap-3">
-                    <div class="mt-0.5 w-6 h-6 rounded bg-primary/20 flex items-center justify-center text-primary shrink-0">
-                        <i class="fa-solid fa-laptop-medical text-xs"></i>
-                    </div>
-                    <span class="text-sm text-gray-200">Venta y reparación de equipos de cómputo.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                    <div class="mt-0.5 w-6 h-6 rounded bg-primary/20 flex items-center justify-center text-primary shrink-0">
+                    <div class="mt-0.5 w-6 h-6 rounded-md bg-marina/20 flex items-center justify-center text-marina shrink-0 border border-marina/30">
                         <i class="fa-solid fa-cash-register text-xs"></i>
                     </div>
-                    <span class="text-sm text-gray-200">Puntos de Venta (Venta, instalación y configuración).</span>
+                    <span class="text-sm text-slate-200">MyBusiness POS (Licencias, soporte, desarrollo VBScript y SQL).</span>
                 </li>
                 <li class="flex items-start gap-3">
-                    <div class="mt-0.5 w-6 h-6 rounded bg-primary/20 flex items-center justify-center text-primary shrink-0">
-                        <i class="fa-solid fa-video text-xs"></i>
+                    <div class="mt-0.5 w-6 h-6 rounded-md bg-gumdrop/20 flex items-center justify-center text-gumdrop shrink-0 border border-gumdrop/30">
+                        <i class="fa-solid fa-cloud-arrow-up text-xs"></i>
                     </div>
-                    <span class="text-sm text-gray-200">Cámaras de videovigilancia.</span>
+                    <span class="text-sm text-slate-200">Páginas Web y Tiendas en Línea sincronizadas con tu inventario.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <div class="mt-0.5 w-6 h-6 rounded-md bg-marina/20 flex items-center justify-center text-marina shrink-0 border border-marina/30">
+                        <i class="fa-solid fa-print text-xs"></i>
+                    </div>
+                    <span class="text-sm text-slate-200">Equipamiento POS, cómputo y videovigilancia.</span>
                 </li>
             </ul>
         </div>
 
-        <!-- Footer / Location -->
+        <!-- Footer / Modalidad de Atención -->
         <div class="px-6 pt-6">
-            <div class="bg-white/5 rounded-xl p-4 border border-white/5">
-                <a href="https://maps.app.goo.gl/k3BXXuHw5zW9n7wN6" target="_blank" class="flex items-start gap-3 hover:bg-white/5 p-2 -mx-2 rounded-lg transition-colors group cursor-pointer mb-3">
-                    <div class="text-primary group-hover:scale-110 transition-transform mt-0.5 shrink-0">
-                        <i class="fa-solid fa-location-dot text-lg"></i>
+            <div class="bg-white/5 rounded-xl p-4 border border-white/10 space-y-3">
+                <div class="flex items-start gap-3">
+                    <div class="text-gumdrop mt-0.5 shrink-0">
+                        <i class="fa-solid fa-headset text-base"></i>
                     </div>
-                    <p class="text-xs text-gray-300 leading-relaxed">
-                        <strong class="text-white block mb-1">Ubicación</strong>
-                        Plaza Digital, Local 57, Vasco Núñez de Balboa y Cap. Malaespina, C.P. 39350, Acapulco, Gro.
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-white block mb-0.5">Modalidad de Atención</strong>
+                        Soporte de software 100% remoto inmediato. Entregas de hardware en Acapulco en punto neutro acordado.
                     </p>
-                </a>
+                </div>
                 
-                <div class="flex items-start gap-3 p-2 -mx-2">
-                    <div class="text-secondary mt-0.5 shrink-0">
-                        <i class="fa-regular fa-clock text-lg"></i>
+                <div class="flex items-start gap-3 pt-2 border-t border-white/10">
+                    <div class="text-marina mt-0.5 shrink-0">
+                        <i class="fa-regular fa-clock text-base"></i>
                     </div>
-                    <p class="text-xs text-gray-300 leading-relaxed">
-                        <strong class="text-white block mb-1">Horario de Atención</strong>
-                        Lunes a Sábado de 09:00 am a 06:00 pm
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-white block mb-0.5">Horario de Atención</strong>
+                        Lun - Vie: 9:00 am a 6:00 pm | Sáb: 10:00 am a 2:00 pm
                     </p>
                 </div>
             </div>

@@ -6,19 +6,26 @@
   <title>Tarjeta F1 Informática - QR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
+    :root {
+      --marina: #4F84C4;   /* PANTONE 17-4041 TCX Marina (Principal) */
+      --gumdrop: #2EA785;  /* PANTONE 16-5825 TCX Gumdrop Green (Secundario) */
+      --navy-dark: #0B1528;
+      --navy-card: #132038;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Inter', sans-serif;
     }
 
     body {
-      background: #060a12;
+      background: #070D19;
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -26,15 +33,15 @@
       padding: 20px;
     }
 
-    /* Contenedor tipo Tarjeta de Bolsillo / Badge (Relación de aspecto estilizada) */
+    /* Contenedor tipo Tarjeta de Bolsillo / Badge */
     .mini-card {
       width: 100%;
       max-width: 400px;
-      background: radial-gradient(circle at 85% 15%, #162c4b 0%, #0b1325 70%);
-      border: 1.5px solid rgba(0, 210, 157, 0.4);
+      background: radial-gradient(circle at 85% 15%, rgba(79, 132, 196, 0.35) 0%, var(--navy-dark) 70%);
+      border: 1.5px solid rgba(79, 132, 196, 0.45);
       border-radius: 24px;
       padding: 26px 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 210, 157, 0.15);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(79, 132, 196, 0.2);
       position: relative;
       overflow: hidden;
       color: #ffffff;
@@ -47,9 +54,9 @@
       position: absolute;
       top: -60px;
       right: -60px;
-      width: 130px;
-      height: 130px;
-      background: radial-gradient(circle, rgba(0, 210, 157, 0.3) 0%, transparent 70%);
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(46, 167, 133, 0.3) 0%, transparent 70%);
       border-radius: 50%;
     }
 
@@ -69,12 +76,12 @@
       border-radius: 50%;
       background: #ffffff;
       padding: 3px;
-      box-shadow: 0 4px 14px rgba(0, 210, 157, 0.35);
+      box-shadow: 0 4px 14px rgba(46, 167, 133, 0.35);
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #00d29d;
+      border: 2px solid var(--gumdrop);
     }
 
     .logo-frame img {
@@ -85,6 +92,7 @@
     }
 
     .brand-info h2 {
+      font-family: 'Poppins', sans-serif;
       font-size: 1.25rem;
       font-weight: 800;
       line-height: 1.1;
@@ -93,30 +101,33 @@
     }
 
     .brand-info .tagline {
+      font-family: 'Poppins', sans-serif;
       font-size: 0.72rem;
-      color: #00d29d;
+      color: var(--gumdrop);
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       margin-top: 3px;
     }
 
     .brand-info .owner {
       font-size: 0.85rem;
-      color: #94a3b8;
+      color: #cbd5e1;
       font-weight: 500;
+      margin-top: 2px;
     }
 
     /* Resumen de Especialidades */
     .services-tag {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(79, 132, 196, 0.12);
+      border: 1px solid rgba(79, 132, 196, 0.3);
       border-radius: 12px;
       padding: 8px 12px;
       font-size: 0.75rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       margin-bottom: 18px;
       line-height: 1.4;
+      font-weight: 500;
     }
 
     /* Marco del Código QR */
@@ -126,8 +137,8 @@
       padding: 14px;
       display: inline-block;
       margin: 0 auto 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 210, 157, 0.25);
-      border: 2px solid #00d29d;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 18px rgba(79, 132, 196, 0.3);
+      border: 2px solid var(--marina);
     }
 
     .qr-wrapper img {
@@ -138,14 +149,15 @@
     }
 
     .scan-cta {
+      font-family: 'Poppins', sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       font-size: 0.86rem;
       font-weight: 700;
-      color: #00d29d;
-      letter-spacing: 0.4px;
+      color: var(--gumdrop);
+      letter-spacing: 0.3px;
       margin-bottom: 14px;
     }
 
@@ -168,12 +180,12 @@
     }
 
     .footer-row i {
-      color: #00d29d;
+      color: var(--marina);
       font-size: 0.85rem;
     }
 
     .web-link {
-      color: #38bdf8;
+      color: #8bc1ec;
       text-decoration: none;
       font-weight: 600;
       letter-spacing: 0.3px;
@@ -191,14 +203,14 @@
       </div>
       <div class="brand-info">
         <h2>F1 INFORMÁTICA</h2>
-        <div class="tagline">Distribuidor Autorizado</div>
+        <div class="tagline">MyBusiness POS & Soluciones Web</div>
         <div class="owner">Adán Vargas Abarca</div>
       </div>
     </div>
 
     <!-- Puntos Clave de Servicios -->
     <div class="services-tag">
-      Cómputo • Puntos de Venta • Videovigilancia
+      MyBusiness POS • Hardware POS • Tiendas Web
     </div>
 
     <!-- Código QR -->
@@ -214,14 +226,14 @@
     <!-- Pie de Tarjeta -->
     <div class="footer-card">
       <div class="footer-row">
-        <i class="fa-solid fa-location-dot"></i>
-        <span>Plaza Digital Local 57 • Acapulco, Gro.</span>
+        <i class="fa-solid fa-headset"></i>
+        <span>Soporte Remoto Nacional • Acapulco, Gro.</span>
       </div>
       <div class="footer-row">
-        <i class="fa-brands fa-whatsapp"></i>
-        <span>744 128 9611</span>
+        <i class="fa-brands fa-whatsapp" style="color: var(--gumdrop);"></i>
+        <span>744 536 3347</span>
         <span>•</span>
-        <a href="https://informaticaacapulco.com/adan/" class="web-link">informaticaacapulco.com/adan</a>
+        <a href="https://informaticaacapulco.com" class="web-link">informaticaacapulco.com</a>
       </div>
     </div>
 
